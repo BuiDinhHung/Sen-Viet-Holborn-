@@ -90,9 +90,9 @@
 .motion .susan__words li.is-on{clip-path:inset(0 -10% -5% -10%);transform:none}
 .motion .susan__plates{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
 .motion .susan__plates img{position:absolute;left:0;top:0;width:min(44vw,82svh);max-width:none;filter:drop-shadow(0 1.8rem 1.6rem #0008);will-change:transform}
-/* even out plate sizes: flat bowls up, the upright plate down */
-.motion .susan__plates img:nth-child(2),.motion .susan__plates img:nth-child(4){scale:1.08}
-.motion .susan__plates img:nth-child(3){scale:.86}
+/* even out plate sizes: the flat bowl up, round plates down */
+.motion .susan__plates img:nth-child(2){scale:1.08}
+.motion .susan__plates img:nth-child(3),.motion .susan__plates img:nth-child(4){scale:.9}
 .motion .susan__wheel{display:block;position:absolute;left:0;top:0;border-radius:50%;border:1px solid var(--copper);box-shadow:0 0 0 min(13vw,24svh) #244a3f}
 .motion .susan__dots{display:flex;gap:.6rem;position:absolute;z-index:3;left:var(--pad);bottom:2.2rem}
 .susan__dots i{width:2rem;height:3px;background:#ffffff38;transition:background .3s}

@@ -8,3 +8,8 @@ lanterns.webp: CC0, https://commons.wikimedia.org/wiki/File:LANTERNS_OF_HOI_AN_0
 assets/plates/hero.webp (the bowl at the top of the page)
   Photograph credited to Van Tan Tran, CC0 Public Domain
   https://pxhere.com/en/photo/1594930
+
+assets/plates/crunch.webp (papaya salad), CC0
+  https://www.rawpixel.com/image/6037201/photo-image-public-domain-food-free
+assets/plates/toss.webp (rice noodles), CC0
+  https://www.rawpixel.com/image/5928217/photo-image-public-domain-plant-food
