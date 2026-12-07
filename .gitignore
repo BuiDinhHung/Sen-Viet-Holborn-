@@ -1,0 +1,4 @@
+images/
+.claude/
+.env*
+*.log
