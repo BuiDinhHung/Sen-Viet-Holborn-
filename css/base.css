@@ -51,8 +51,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:
 /* Navigation */
 .nav{position:fixed;z-index:40;inset:0 0 auto;height:var(--nav);display:flex;align-items:stretch;padding-left:var(--pad);color:var(--ivory);transition:background .4s}
 .nav.is-solid{background:var(--ink)}
-.nav__mark{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:500 1.35rem/1 var(--serif);margin-right:auto;white-space:nowrap}
-.nav__mark svg{width:2.4rem;height:1.3rem}
+.nav__mark{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:600 1.4rem/1 var(--serif);letter-spacing:.06em;margin-right:auto;white-space:nowrap}
+.nav__mark svg{width:2.75rem;height:2.1rem}
 .nav__links{position:relative;display:flex;align-items:stretch;gap:2rem;margin-right:2.25rem}
 .nav__links a{display:flex;align-items:center;font-size:.95rem;text-decoration:none;white-space:nowrap}
 .nav__ind{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--copper);transform-origin:0 50%;transform:scaleX(0);transition:transform .6s var(--out)}
@@ -78,4 +78,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:
   .nav__book{order:1;padding:0 1.25rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:360px){.hero .hero__side{display:none}.nav__mark svg{display:none}.nav__toggle{padding:0 .9rem}}
+@media(max-width:400px){.nav__mark{font-size:1.15rem;letter-spacing:.02em;gap:.5rem}.nav__mark svg{width:2.2rem;height:1.7rem}}
+@media(max-width:335px){.nav__mark svg{display:none}}
+@media(max-width:360px){.hero .hero__side{display:none}.nav__toggle{padding:0 .9rem}}
