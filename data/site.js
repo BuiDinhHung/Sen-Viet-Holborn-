@@ -1,5 +1,4 @@
-/* Used by every reservation button. Replace with the restaurant's own
-   TheFork page when you have the link. */
+/* Used by every reservation button: Sen Viet City (37 Eagle St) on TheFork. */
 window.SENVIET_SITE = {
-  reserve: "https://www.thefork.co.uk/"
+  reserve: "https://www.thefork.co.uk/restaurant/sen-viet-city-r863870"
 };

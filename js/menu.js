@@ -15,8 +15,14 @@
   }
 
   function dish(d) {
-    var li = el("li", "dish"), body = el("div", "dish__body"), head = el("div", "dish__head");
-    head.append(el("h4", "dish__name", d.name));
+    var li = el("li", "dish"), body = el("div", "dish__body"), head = el("div", "dish__head"), name = el("h4", "dish__name");
+    if (d.vi) {
+      var vi = el("span", "dish__vi", d.vi);
+      vi.lang = "vi";
+      name.append(vi, " ");
+    }
+    name.append(d.name);
+    head.append(name);
     if (d.price) head.append(el("span", "dish__price", "£" + String(d.price).replace(/^£/, "")));
     body.append(head);
     if (d.description) body.append(el("p", "dish__desc", d.description));
@@ -24,8 +30,10 @@
     if (d.image) {
       var img = el("img", "dish__img");
       img.src = d.image;
-      img.alt = d.name;
+      img.alt = (d.vi ? d.vi + ": " : "") + d.name;
       img.loading = "lazy";
+      img.width = 800;
+      img.height = 600;
       li.classList.add("dish--img");
       li.append(img);
     }
@@ -81,7 +89,7 @@
   select(0);
 
   function sample() {
-    var slot = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><path fill="#8aa596" d="M0 0h4v3H0z"/></svg>');
+    var slot = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><path fill="#dccbae" d="M0 0h4v3H0z"/></svg>');
     return { categories: [1, 2, 3].map(function (c) {
       return { id: "sample-" + c, title: "Category " + c, note: "Optional category note", dishes: [1, 2, 3, 4, 5, 6].map(function (d) {
         return { name: "Dish name " + d, description: d % 3 ? "Dish description goes here." : "", price: "00.00", image: d === 1 ? slot : "" };

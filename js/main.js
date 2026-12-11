@@ -91,13 +91,15 @@
   });
   gsap.from(".story__lotus", { rotation: -12, yPercent: 25, ease: "none", scrollTrigger: scrub(".story") });
 
-  // Saigon and London pass each other.
-  gsap.fromTo(".cross__w--a", { xPercent: -4 }, { xPercent: 30, ease: "none", scrollTrigger: scrub(".cross") });
-  gsap.fromTo(".cross__w--b", { xPercent: 4 }, { xPercent: -30, ease: "none", scrollTrigger: scrub(".cross") });
+  // The opening-hours lines pass each other across the shopfront.
+  // On narrow screens the lines fill the width, so they barely drift and stay readable.
+  var drift = innerWidth <= 800 ? 3 : 30;
+  gsap.fromTo(".cross__w--a", { xPercent: -drift / 7 }, { xPercent: drift, ease: "none", scrollTrigger: scrub(".cross") });
+  gsap.fromTo(".cross__w--b", { xPercent: drift / 7 }, { xPercent: -drift, ease: "none", scrollTrigger: scrub(".cross") });
 
-  // The lazy Susan: plates sit on a wheel that scrolling turns.
+  // The lazy Susan: plates ride a wheel that scrolling turns. Photographs stay upright.
   var STEP = 64, pos = { v: 0 }, active = -1, geo;
-  var stage = $(".susan__stage"), wheel = $(".susan__wheel"), plates = $$(".susan__plates img"), words = $$(".susan__words li"), dots = $$(".susan__dots i");
+  var stage = $(".susan__stage"), wheel = $(".susan__wheel"), plates = $$(".susan__plates figure"), words = $$(".susan__words li"), names = $$(".susan__names li"), dots = $$(".susan__dots i");
   function measure() {
     var w = stage.clientWidth, h = stage.clientHeight, tall = w <= 800 || w / h <= 0.95;
     geo = tall ? { r: Math.max(w, h * 0.5), base: -90 } : { r: h * 0.95, base: 180 };
@@ -109,12 +111,14 @@
   function spin() {
     plates.forEach(function (p, i) {
       var off = i - pos.v, a = (geo.base - off * STEP) * Math.PI / 180;
-      gsap.set(p, { x: geo.cx + geo.r * Math.cos(a), y: geo.cy + geo.r * Math.sin(a), xPercent: -50, yPercent: -50, rotation: -off * STEP, autoAlpha: Math.abs(off) > 2 ? 0 : 1 });
+      gsap.set(p, { x: geo.cx + geo.r * Math.cos(a), y: geo.cy + geo.r * Math.sin(a), xPercent: -50, yPercent: -50, autoAlpha: Math.abs(off) > 2 ? 0 : 1 });
     });
     var n = Math.round(pos.v);
     if (n === active) return;
     active = n;
-    words.forEach(function (w, i) { w.classList.toggle("is-on", i === n); w.classList.toggle("is-past", i < n); });
+    [words, names].forEach(function (list) {
+      list.forEach(function (w, i) { w.classList.toggle("is-on", i === n); w.classList.toggle("is-past", i < n); });
+    });
     dots.forEach(function (d, i) { d.classList.toggle("is-on", i === n); });
   }
   measure();
@@ -124,31 +128,6 @@
     v: plates.length - 1, onUpdate: spin,
     ease: function (p) { var n = plates.length - 1, t = p * n, i = Math.min(Math.floor(t), n - 1); return (i + gsap.parseEase("power2.inOut")(t - i)) / n; },
     scrollTrigger: { trigger: ".susan", start: "top top", end: "bottom bottom", scrub: 0.4 }
-  });
-
-  // Gallery: vertical scroll drives the strip on wide, hover-capable screens.
-  var gal = $(".gal"), track = $(".gal__track");
-  gsap.matchMedia().add("(min-width: 900px) and (hover: hover)", function () {
-    gal.classList.add("is-driven");
-    var PACE = 0.8; // vertical pixels scrolled per pixel of strip
-    function dist() { return Math.max(0, track.scrollWidth - innerWidth); }
-    function size() { gal.style.height = dist() * PACE + innerHeight + "px"; }
-    function focus(e) { // keyboard: bring the focused photograph into view
-      if (!e.target.matches(".shot:focus-visible")) return;
-      $(".gal__stage").scrollLeft = 0;
-      var y = gal.getBoundingClientRect().top + scrollY + PACE * Math.min(dist(), Math.max(0, e.target.offsetLeft - innerWidth / 3));
-      lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
-    }
-    size();
-    ScrollTrigger.addEventListener("refreshInit", size);
-    track.addEventListener("focusin", focus);
-    gsap.to(track, { x: function () { return -dist(); }, ease: "none", scrollTrigger: { trigger: gal, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true } });
-    return function () {
-      gal.classList.remove("is-driven");
-      gal.style.height = "";
-      ScrollTrigger.removeEventListener("refreshInit", size);
-      track.removeEventListener("focusin", focus);
-    };
   });
 
   // The street sign swings on its fixing.
